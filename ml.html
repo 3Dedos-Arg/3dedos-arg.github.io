@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>3Dedos · Mercado Libre</title></head>
+<body style="background:#141016;color:#f3eef5;font-family:system-ui;display:grid;place-items:center;min-height:90vh;text-align:center">
+<div><h1>Volviendo al programa…</h1>
+<p>Si no pasa nada en unos segundos, copiá este código y pegalo en 3Dedos Studio → Integraciones → Mercado Libre:</p>
+<p><code id="c" style="font-size:1.2rem;user-select:all"></code></p></div>
+<script>
+var q = new URLSearchParams(location.search);
+document.getElementById('c').textContent = q.get('code') || q.get('error_description') || '(sin código)';
+if (q.get('code')) location.replace('http://localhost:8434/ml' + location.search);
+</script></body></html>
